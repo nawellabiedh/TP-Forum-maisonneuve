@@ -44,7 +44,7 @@ if (mysqli_num_rows($result) == 1) {
         $_SESSION['nom'] = $utilisateur['nom'];
         
         // Empreinte digitale (sécurité anti-détournement)
-        $_SESSION['fingerPrint'] = md5($_SERVER['HTTP_USER_AGENT'] . $_SERVER['REMOTE_ADDR']);
+        $_SESSION['fingerPrint'] = md5($_SERVER['HTTP_USER_AGENT'] ?? '');
         
         // 9) Rediriger vers l'accueil
         header('location: index.php');
