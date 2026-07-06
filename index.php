@@ -23,8 +23,7 @@ if (isset($_GET['deleted']) && $_GET['deleted'] == 1): ?>
 <h1>📋 Forum des étudiants</h1>
 
 <?php if (isset($_SESSION['id'])): ?>
-    <p>Bonjour <strong><?= htmlspecialchars($_SESSION['nom']) ?></strong> !</p>
-    <p><a href="article-create.php" class="btn">✏️ Nouvel article</a></p>
+    <p class="greeting">Bonjour <strong><?= htmlspecialchars($_SESSION['nom']) ?></strong> !</p>
 <?php else: ?>
     <div class="alert alert-info">
         👋 <a href="login.php">Connectez-vous</a> pour publier des articles.

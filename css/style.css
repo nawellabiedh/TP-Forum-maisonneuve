@@ -302,6 +302,11 @@ small {
     box-shadow: 0 4px 12px rgba(43, 108, 176, 0.3);
 }
 
+.greeting {
+    margin-bottom: 30px;
+    font-size: 1.1em;
+}
+
 .btn-secondary {
     display: inline-block;
     background: #a0aec0;

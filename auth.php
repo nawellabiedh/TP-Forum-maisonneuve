@@ -21,7 +21,7 @@ if (empty($nom_utilisateur) || empty($mot_de_passe)) {
 }
 
 // 5) Rechercher l'utilisateur dans la base de données
-$sql = "SELECT idUtilisateur, nom, mot_de_passe FROM utilisateur WHERE nom_utilisateur = '$nom_utilisateur'";
+$sql = "SELECT idUtilisateur, nom, nom_utilisateur, mot_de_passe FROM utilisateur WHERE nom_utilisateur = '$nom_utilisateur'";
 $result = mysqli_query($connex, $sql);
 
 // 6) Vérifier si l'utilisateur existe
@@ -42,6 +42,7 @@ if (mysqli_num_rows($result) == 1) {
         
         $_SESSION['id'] = $utilisateur['idUtilisateur'];
         $_SESSION['nom'] = $utilisateur['nom'];
+        $_SESSION['nom_utilisateur'] = $utilisateur['nom_utilisateur'];
         
         // Empreinte digitale (sécurité anti-détournement)
         $_SESSION['fingerPrint'] = md5($_SERVER['HTTP_USER_AGENT'] ?? '');

@@ -28,7 +28,7 @@ $title = $article['titre'];
 session_start();
 include_once('header.php');
 
-// Vérifier si l'utilisateur connecté est l'auteur
+$est_admin = isset($_SESSION['nom_utilisateur']) && strtolower($_SESSION['nom_utilisateur']) === 'anouar';
 $est_auteur = isset($_SESSION['id']) && $_SESSION['id'] == $article['idUtilisateur'];
 ?>
 
@@ -46,8 +46,8 @@ $est_auteur = isset($_SESSION['id']) && $_SESSION['id'] == $article['idUtilisate
 <div class="article-actions">
     <?php if ($est_auteur): ?>
         <a href="article-edit.php?id=<?= $article['idForum'] ?>" class="btn">✏️ Modifier</a>
-        
-        <!-- === BOUTON SUPPRIMER AJOUTÉ === -->
+    <?php endif; ?>
+    <?php if ($est_auteur || $est_admin): ?>
         <form action="article-delete.php" method="post" style="display:inline;">
             <input type="hidden" name="id" value="<?= $article['idForum'] ?>">
             <button type="submit" class="btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cet article ?')">

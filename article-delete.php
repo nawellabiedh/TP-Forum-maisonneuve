@@ -23,7 +23,8 @@ $sql = "SELECT Utilisateur_idUtilisateur FROM forum WHERE idForum = '$id'";
 $result = mysqli_query($connex, $sql);
 $article = mysqli_fetch_assoc($result);
 
-if (!$article || $article['Utilisateur_idUtilisateur'] != $_SESSION['id']) {
+$est_admin = isset($_SESSION['nom_utilisateur']) && strtolower($_SESSION['nom_utilisateur']) === 'anouar';
+if (!$article || ($article['Utilisateur_idUtilisateur'] != $_SESSION['id'] && !$est_admin)) {
     header('location: index.php');
     exit();
 }
